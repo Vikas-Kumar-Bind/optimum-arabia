@@ -705,20 +705,36 @@ function Extension() {
     );
   }
   const helpTopics = [
-    { label: "-- Select a Help Topic --", value: "" },
-    { label: "Order Related Issue", value: "order_related_issue" },
-    { label: "Order Cancellation", value: "order_cancellation" },
-    { label: "General", value: "general" },
-    { label: "Returns", value: "returns" },
-    { label: "Coupons & Promotions", value: "coupons_promotions" },
-    { label: "Refunds Status", value: "refunds_status" },
-    { label: "Payment Issues", value: "payment_issues" },
-    { label: "Delivery related", value: "delivery_related" },
-    { label: "Others", value: "others" },
-    { label: "Damaged Container", value: "damaged_container" },
-    { label: "Spillage", value: "spillage" },
-    { label: "Broken Seal", value: "broken_seal" },
-    { label: "Presence of lumps in the container", value: "presence_of_lumps" },
+    { label: "-- Select a Help Topic --", value: "", disabled: true },
+    {
+      label: "Order Related Issue",
+      value: "order_related_issue",
+      disabled: false,
+    },
+    {
+      label: "Order Cancellation",
+      value: "order_cancellation",
+      disabled: false,
+    },
+    { label: "General", value: "general", disabled: false },
+    { label: "Returns", value: "returns", disabled: false },
+    {
+      label: "Coupons & Promotions",
+      value: "coupons_promotions",
+      disabled: false,
+    },
+    { label: "Refunds Status", value: "refunds_status", disabled: false },
+    { label: "Payment Issues", value: "payment_issues", disabled: false },
+    { label: "Delivery related", value: "delivery_related", disabled: false },
+    { label: "Others", value: "others", disabled: false },
+    { label: "Damaged Container", value: "damaged_container", disabled: false },
+    { label: "Spillage", value: "spillage", disabled: false },
+    { label: "Broken Seal", value: "broken_seal", disabled: false },
+    {
+      label: "Presence of lumps in the container",
+      value: "presence_of_lumps",
+      disabled: false,
+    },
   ];
   function getHelpTopicLabel(value) {
     return helpTopics.find((item) => item.value === value)?.label || value;
@@ -787,8 +803,6 @@ function Extension() {
           formData.append("attachment", file);
         });
       });
-      console.log("formData>>>", [...formData.entries()]);
-
       const response = await fetch(
         "https://hul-services.enscommerce.in/optimum-nutrition-arabia/freshdesk/create-ticket",
         {
@@ -852,7 +866,11 @@ function Extension() {
           onChange={(event) => handleHelpTopicChange(event.target.value)}
         >
           {helpTopics.map((topic) => (
-            <s-option key={topic.value} value={topic.value}>
+            <s-option
+              key={topic.value}
+              value={topic.value}
+              disabled={topic.disabled}
+            >
               {topic.label}
             </s-option>
           ))}
@@ -880,7 +898,7 @@ function Extension() {
           value={category}
           onChange={(e) => setCategory(e.target.value)}
         >
-          <s-option value="">Select</s-option>
+          <s-option value="" disabled={true}>Select</s-option>
           <s-option value="Order status">Order status</s-option>
           <s-option value="Order cancellation">Order cancellation</s-option>
           <s-option value="Delayed delivery">Delayed delivery</s-option>
@@ -892,7 +910,7 @@ function Extension() {
             Marked delivered but not received
           </s-option>
         </s-select>
-        
+
         <s-text-field
           label="* Subject"
           value={subject}
