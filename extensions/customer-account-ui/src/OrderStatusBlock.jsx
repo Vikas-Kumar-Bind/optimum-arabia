@@ -143,98 +143,107 @@ function Extension() {
   }
   const helpTopics = [
     { label: "-- Select a Help Topic --", value: "" },
-    { label: "Order Related Issue", value: "order_related_issue" },
-    { label: "Order Cancellation", value: "order_cancellation" },
-    { label: "General", value: "general" },
-    { label: "Returns", value: "returns" },
-    { label: "Coupons & Promotions", value: "coupons_promotions" },
-    { label: "Refunds Status", value: "refunds_status" },
-    { label: "Payment Issues", value: "payment_issues" },
-    { label: "Delivery related", value: "delivery_related" },
-    { label: "Others", value: "others" },
-    { label: "Damaged Container", value: "damaged_container" },
-    { label: "Spillage", value: "spillage" },
-    { label: "Broken Seal", value: "broken_seal" },
-    { label: "Presence of lumps in the container", value: "presence_of_lumps" },
+    {
+      label: "Order Related Issue",
+      value: "order_related_issue",
+      issueType: "Post delivery Issue",
+      category: "Incomplete order delivered",
+      needsSubCategory: false,
+    },
+    {
+      label: "Order Cancellation",
+      value: "order_cancellation",
+      issueType: "Logistic related",
+      category: "Order cancellation",
+      needsSubCategory: true,
+    },
+    {
+      label: "General",
+      value: "general",
+      issueType: "Others",
+      category: "Feedback",
+      needsSubCategory: false,
+    },
+    {
+      label: "Returns",
+      value: "returns",
+      issueType: "Logistic related",
+      category: "Reverse pickup status",
+      needsSubCategory: false,
+    },
+    {
+      label: "Coupons & Promotions",
+      value: "coupons_promotions",
+      issueType: "Others",
+      category: "Offer related",
+      needsSubCategory: false,
+    },
+    {
+      label: "Refunds Status",
+      value: "refunds_status",
+      issueType: "Refund related",
+      category: "Refund status",
+      needsSubCategory: false,
+    },
+    {
+      label: "Payment Issues",
+      value: "payment_issues",
+      issueType: "Others",
+      category: "Payment deducted, no order confirmed",
+      needsSubCategory: false,
+    },
+    {
+      label: "Delivery related",
+      value: "delivery_related",
+      issueType: "Logistic related",
+      category: "Delayed delivery",
+      needsSubCategory: false,
+    },
+    {
+      label: "Others",
+      value: "others",
+      issueType: "Others",
+      category: "Feedback",
+      needsSubCategory: false,
+    },
+    {
+      label: "Damaged Container",
+      value: "damaged_container",
+      issueType: "Post delivery Issue",
+      category: "Damage product delivered",
+      needsSubCategory: true,
+    },
+    {
+      label: "Spillage",
+      value: "spillage",
+      issueType: "Post delivery Issue",
+      category: "Damage product delivered",
+      needsSubCategory: true,
+    },
+    {
+      label: "Broken Seal",
+      value: "broken_seal",
+      issueType: "Post delivery Issue",
+      category: "Damage product delivered",
+      needsSubCategory: true,
+    },
+    {
+      label: "Presence of lumps in the container",
+      value: "presence_of_lumps",
+      issueType: "Product complain/Brand related",
+      category: "Quality/lumps Issue",
+      needsSubCategory: false,
+    },
   ];
+  function getHelpTopicConfig(value) {
+    return helpTopics.find((item) => item.value === value) || null;
+  }
   function getHelpTopicLabel(value) {
-    return helpTopics.find((item) => item.value === value)?.label || value;
-  }
-  function getIssueTypeFromHelpTopic(value) {
-    switch (value) {
-      case "order_cancellation":
-      case "delivery_related":
-        return "Logistic related";
-      case "returns":
-      case "damaged_container":
-      case "spillage":
-      case "broken_seal":
-      case "presence_of_lumps":
-        return "Product complain/Brand related";
-      case "refunds_status":
-      case "payment_issues":
-        return "Refund related";
-      case "order_related_issue":
-        return "Post delivery Issue";
-      case "coupons_promotions":
-      case "general":
-      case "others":
-        return "Others";
-      default:
-        return "";
-    }
-  }
-
-  function getCategoryFromHelpTopic(value) {
-    switch (value) {
-      case "order_related_issue":
-        return "Order status";
-
-      case "order_cancellation":
-        return "Order cancellation";
-
-      case "delivery_related":
-        return "Delayed delivery";
-
-      case "returns":
-        return "Reverse pickup status";
-
-      case "refunds_status":
-        return "Order status";
-
-      case "payment_issues":
-        return "Payment deducted, no order confirmed";
-
-      case "coupons_promotions":
-        return "Offer related";
-
-      case "general":
-        return "Feedback";
-
-      case "others":
-        return "Feedback";
-
-      case "damaged_container":
-      case "spillage":
-      case "broken_seal":
-      case "presence_of_lumps":
-        return "Feedback";
-
-      default:
-        return "Feedback";
-    }
+    return getHelpTopicConfig(value)?.label || value;
   }
   function getSubCategoryFromOrder(order) {
     const items = order?.lineItems?.nodes ?? [];
-
-    if (items.length === 1) {
-      return "item 1";
-    }
-
-    if (items.length >= 2) {
-      return "item 2";
-    }
-    return "";
+    return items.length > 1 ? "item 2" : "item 1";
   }
   async function createTicket() {
     if (!helpTopic) {
@@ -280,13 +289,20 @@ function Extension() {
       formData.append("telephone", phone);
       formData.append("replyTo", email);
       formData.append("details", details);
-      const issueType = getIssueTypeFromHelpTopic(helpTopic);
-      const category = getCategoryFromHelpTopic(helpTopic);
-      const subCategory = getSubCategoryFromOrder(order);
+      const topicConfig = getHelpTopicConfig(helpTopic);
+      const issueType = topicConfig?.issueType || "";
+      const category = topicConfig?.category || null;
+      const subCategory = topicConfig?.needsSubCategory
+        ? getSubCategoryFromOrder(order)
+        : null;
 
       formData.append("referenceNumber", referenceNumber);
-      formData.append("category", category);
-      formData.append("issueType", issueType);
+      if (category) {
+        formData.append("category", category);
+      }
+      if (issueType) {
+        formData.append("issueType", issueType);
+      }
       if (subCategory) {
         formData.append("subCategory", subCategory);
       }
