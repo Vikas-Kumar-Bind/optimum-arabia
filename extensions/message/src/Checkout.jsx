@@ -8,8 +8,8 @@ export default async () => {
 function Extension() {
   return (
     <s-banner
-      title="Note: All payments are made in AED across all markets."
+      heading="Note: All payments are made in AED across all markets."
       status="info"
-    ></s-banner>
+    />
   );
 }
