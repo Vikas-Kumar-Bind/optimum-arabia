@@ -25,7 +25,6 @@ function Extension() {
   };
 
   const thresoldMax = country !== "" ? (thresold[country] ?? 0) : 0;
-  console.log("amount", amount, "country", country, "thresoldMax", thresoldMax);
 
   useBuyerJourneyIntercept(({ canBlockProgress }) => {
     return canBlockProgress && thresoldMax !== 0 && amount > thresoldMax

@@ -19,6 +19,10 @@ uid = "bb5fc581-c211-9a70-dfdf-1804253873ab1484698c"
 module = "./src/Checkout.jsx"
 target = "purchase.checkout.block.render"
 
+[[extensions.targeting]]
+module = "./src/Discount.jsx"
+target = "purchase.checkout.reductions.render-after"
+
 [extensions.capabilities]
 # Gives your extension access to directly query Shopify’s storefront API.
 # https://shopify.dev/docs/api/checkout-ui-extensions/latest/configuration#api-access
