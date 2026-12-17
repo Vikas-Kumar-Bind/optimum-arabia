@@ -25,6 +25,7 @@ function Extension() {
       title: "WELCOME10",
       name: "WELCOME10",
       description: "First-time users only. Not stackable with other offers.",
+      more: "",
     },
   ];
   const appliedDiscountCodes = appliedDiscounts.map(
@@ -150,13 +151,14 @@ function Extension() {
               </s-box>
               <s-box>
                 <s-stack direction="block">
-                  <s-text color="subdued" type="strong">
+                  <s-text color="base" type="strong">
                     {discount.name}
                   </s-text>
                   {discount.description !== "" ? (
-                    <s-text color="subdued" type="strong">
-                      {discount.description}
-                    </s-text>
+                    <s-text color="subdued">{discount.description}</s-text>
+                  ) : null}
+                  {discount.more !== "" ? (
+                    <s-text color="subdued">{discount.more}</s-text>
                   ) : null}
                 </s-stack>
               </s-box>
