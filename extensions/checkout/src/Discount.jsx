@@ -28,6 +28,13 @@ function Extension() {
         "10% OFF. First-time users only. Not stackable with other offers.",
       more: "",
     },
+    {
+      title: "EXTRA5",
+      name: "EXTRA5",
+      description:
+        "Get an extra 5% off. Stackable with product discounts only.",
+      more: "",
+    },
   ];
   const appliedDiscountCodes = appliedDiscounts.map(
     (discount) => discount.code,
