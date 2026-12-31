@@ -22,9 +22,10 @@ function Extension() {
   });
   const AllDiscounts = [
     {
-      title: "WELCOME10",
-      name: "WELCOME10",
-      description: "First-time users only. Not stackable with other offers.",
+      title: "NEW10",
+      name: "NEW10",
+      description:
+        "10% OFF. First-time users only. Not stackable with other offers.",
       more: "",
     },
   ];
